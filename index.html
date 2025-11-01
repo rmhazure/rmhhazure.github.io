@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Neha's Resume</title>
+  <style>
+    /* ---------- Global Styles ---------- */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #0077b6;
+      color: #fff;
+      padding: 1rem 0;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      transition: 0.3s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      background: #00b4d8;
+      border-radius: 5px;
+    }
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+    }
+    h1, h2 {
+      color: #0077b6;
+    }
+    section {
+      margin-bottom: 2rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #0077b6;
+      color: #fff;
+      margin-top: 2rem;
+    }
+
+    /* ---------- Resume Page Styles ---------- */
+    .resume-section h3 {
+      border-bottom: 2px solid #00b4d8;
+      padding-bottom: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    /* ---------- Contact Page Styles ---------- */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00b4d8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to Neha's Resume</h1>
+    <nav>
+      <ul>
+        <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('resume')">Resume</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ---------- Home Page ---------- -->
+    <section id="home" class="page">
+      <h2>Hello, I'm Neha👋</h2>
+      <p>I’m a passionate web developer who loves creating clean, responsive, and user-friendly websites. I enjoy learning new technologies and taking on challenging projects that improve my skills.</p>
+      <blockquote>"Strive not to be a success, but rather to be of value." – Albert Einstein</blockquote>
+      <p><strong>Career Objective:</strong> To leverage my technical expertise in front-end development to create meaningful user experiences and contribute to innovative web solutions.</p>
+    </section>
+
+    <!-- ---------- Resume Page ---------- -->
+    <section id="resume" class="page" style="display:none;">
+      <h2>My Resume</h2>
+
+      <div class="resume-section">
+        <h3>Personal Information</h3>
+        <p><strong>Name:</strong> Neha </p>
+        <p><strong>Address:</strong> 123 Main Street, Cityville</p>
+        <p><strong>Email:</strong> neha@example.com</p>
+      </div>
+
+      <div class="resume-section">
+        <h3>Education</h3>
+        <table>
+          <tr><th>Degree</th><th>Institution</th><th>Year</th></tr>
+          <tr><td>BTech. Computer Science</td><td>Gopalan College of Engineering</td><td>2023</td></tr>
+          <tr><td>High School</td><td>CCS School</td><td>2018</td></tr>
+        </table>
+      </div>
+
+      <div class="resume-section">
+        <h3>Skills</h3>
+        <ul>
+          <li>HTML, CSS, JavaScript</li>
+          <li>React, Node.js</li>
+          <li>Responsive Design, Git</li>
+          <li>Communication & Teamwork</li>
+        </ul>
+      </div>
+
+      <div class="resume-section">
+        <h3>Work Experience</h3>
+        <p><strong>Front-End Developer</strong> – WebStudio Inc. (2022–Present)</p>
+        <ul>
+          <li>Developed responsive web applications using HTML, CSS, and JavaScript.</li>
+          <li>Collaborated with designers to implement modern UI/UX practices.</li>
+        </ul>
+      </div>
+
+      <div class="resume-section">
+        <h3>Projects</h3>
+        <ul>
+          <li><strong>Portfolio Website:</strong> Personal portfolio built with HTML, CSS, and JS.</li>
+          <li><strong>Weather App:</strong> A weather forecast app using OpenWeatherMap API.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Contact Page ---------- -->
+    <section id="contact" class="page" style="display:none;">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <input type="text" id="subject" placeholder="Subject" required />
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Neha | Designed with ❤️ using HTML, CSS & JS</p>
+  </footer>
+
+  <script>
+    // ---------- Page Navigation ----------
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.getElementById(pageId).style.display = 'block';
+      document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Contact Form Validation ----------
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      const emailRegex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      alert('Thank you, ' + name + '! Your message has been sent successfully.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
